@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>web Scokets</title>
+  </head>
+  <body>
+    <h1>welcome to Web Scoket page</h1>
+
+    <div id="msg-container"></div>
+    <input type="text" placeholder="enter your messae" id="msg-input" />
+    <button id="send-msg">Send</button>
+
+    <script>
+      //DOM
+      const msgContainer = document.getElementById("msg-container");
+      const msgButton = document.getElementById("send-msg");
+      const inputMessage = document.getElementById("msg-input");
+
+      const { port } = window.location;
+      const connection = new WebSocket(`ws://localhost:${port}`);
+
+      connection.onopen = () => {
+        msgButton.addEventListener("click", () => {
+          const value = inputMessage.value;
+          connection.send(JSON.stringify({ message: value }));
+        });
+      };
+
+        connection.onmessage = (message) => {
+          console.log(message.data);
+
+          const msg = document.createElement("p")
+          msg.innerText = message.data
+            
+          msgContainer.appendChild(msg)
+        };
+    </script>
+  </body>
+</html>
